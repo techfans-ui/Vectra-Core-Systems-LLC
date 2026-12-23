@@ -1,3 +1,4 @@
+<a class="btn-primary govcon-more" href="/government.html">View Government Contracting Profile</a>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,11 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vectra Core Systems LLC — Integrated Technology &amp; Logistics Solutions</title>
   <meta name="description" content="Vectra Core Systems LLC is a Service-Disabled Veteran-Owned Small Business delivering integrated technology and logistics solutions for government and commercial clients." />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- NAV -->
   <nav id="navbar">
@@ -28,20 +30,19 @@
           <text x="77" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#00b4d8" letter-spacing="2.5">SYSTEMS LLC</text>
         </svg>
       </a>
-      <ul class="nav-links">
+          <ul class="nav-links" id="site-navigation">
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#commercial">Commercial Services</a></li>
+        <li><a href="/commercial.html">Commercial Services</a></li>
         <li><a href="/government.html">Government</a></li>
-        <li><a href="#govcon">Gov Contracting</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#founder">Leadership</a></li>
         <li><a href="#contact" class="btn-nav">Contact Us</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">&#9776;</button>
     </div>
   </nav>
 
+  <main id="main-content">
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-overlay"></div>
@@ -55,7 +56,7 @@
       </div>
       <div class="hero-actions" style="margin-top: 1rem;">
         <a href="/Vectra_Core_Systems_Capability_Statement.pdf" target="_blank" rel="noopener" class="btn-primary" style="background:#00b4d8; color:#0a1628; border:none; padding:10px 20px; font-weight:700; border-radius:4px; text-decoration:none; display:inline-block;">Download Official Capability Statement (PDF)</a>
-        <a href="/teaming-one-pager.html" target="_blank" rel="noopener" class="btn-outline" style="padding:10px 20px; border-radius:4px; font-weight:700; display:inline-block;">Download Teaming One-Pager</a>
+        <a href="/teaming-one-pager.html" target="_blank" rel="noopener" class="btn-outline" style="padding:10px 20px; border-radius:4px; font-weight:700; display:inline-block;">View Teaming One-Pager</a>
       </div>
       <div class="hero-stats">
       <div class="stat"><span class="stat-num">SDVOSB/VOSB</span><span class="stat-label">SBA VetCert Approved 07/20/2026</span></div>
@@ -85,9 +86,11 @@
           <h3>Clear scopes. Starting prices. Fast delivery.</h3>
           <p>Each package is designed to make it easy to understand what Vectra can do, how much it might cost, and how to hire the company.</p>
         </div>
-        <a href="#contact" class="btn-primary">Request a Quote</a>
+        <a href="/commercial.html" class="btn-primary">View Packages and Pricing</a>
       </div>
 
+      <details class="commercial-details">
+        <summary>Explore all five commercial packages</summary>
       <div class="commercial-grid">
         <article class="commercial-card">
           <div class="commercial-card-head">
@@ -113,7 +116,7 @@
             </ul>
           </div>
           <div class="commercial-deliverable">Deliverable: Cloud assessment report and action plan.</div>
-          <a href="#contact" class="btn-outline commercial-btn">Request a Quote</a>
+          <a href="/?package=cloud-health-security#contact" class="btn-outline commercial-btn">Request a Quote</a>
         </article>
 
         <article class="commercial-card">
@@ -140,7 +143,7 @@
             </ul>
           </div>
           <div class="commercial-deliverable">Deliverable: Configured infrastructure, code, and documentation.</div>
-          <a href="#contact" class="btn-outline commercial-btn">Request a Quote</a>
+          <a href="/?package=cloud-infrastructure-devops#contact" class="btn-outline commercial-btn">Request a Quote</a>
         </article>
 
         <article class="commercial-card">
@@ -167,7 +170,7 @@
             </ul>
           </div>
           <div class="commercial-deliverable">Deliverable: Working automation, testing, and user training.</div>
-          <a href="#contact" class="btn-outline commercial-btn">Request a Quote</a>
+          <a href="/?package=ai-workflow-automation#contact" class="btn-outline commercial-btn">Request a Quote</a>
         </article>
 
         <article class="commercial-card">
@@ -194,7 +197,7 @@
             </ul>
           </div>
           <div class="commercial-deliverable">Deliverable: Security findings and remediation roadmap.</div>
-          <a href="#contact" class="btn-outline commercial-btn">Request a Quote</a>
+          <a href="/?package=cloud-security-compliance#contact" class="btn-outline commercial-btn">Request a Quote</a>
         </article>
 
         <article class="commercial-card commercial-card-wide">
@@ -221,13 +224,14 @@
             </ul>
           </div>
           <div class="commercial-deliverable">Deliverable: Monthly service report and scheduled support.</div>
-          <a href="#contact" class="btn-outline commercial-btn">Request a Quote</a>
+          <a href="/?package=managed-cloud-operations#contact" class="btn-outline commercial-btn">Request a Quote</a>
         </article>
       </div>
 
       <div class="commercial-note">
         Prices and timelines are proposed starting points, not existing Vectra quotations. Final pricing should depend on scope, complexity, and staffing availability.
       </div>
+      </details>
     </div>
   </section>
 
@@ -299,15 +303,20 @@
           </div>
         </div>
 
-        <form class="contact-form" action="mailto:contracts@vectracoresystems.com" method="post" enctype="text/plain">
+        <form class="contact-form js-contact-form" id="commercialContactForm" action="https://formspree.io/f/xredkwdy" method="POST">
+          <input type="hidden" name="_subject" value="Commercial Quote Request" />
+          <input type="hidden" name="inquiry_type" value="Commercial quote request" />
+          <label class="honeypot" aria-hidden="true">Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
           <div class="form-row">
             <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="Name" required />
+              <label for="commercial-name">Name *</label>
+              <input type="text" id="commercial-name" name="Name" required aria-describedby="commercial-name-error" />
+              <span class="field-error" id="commercial-name-error"></span>
             </div>
             <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="Email" required />
+              <label for="commercial-email">Email *</label>
+              <input type="email" id="commercial-email" name="Email" required aria-describedby="commercial-email-error" />
+              <span class="field-error" id="commercial-email-error"></span>
             </div>
           </div>
           <div class="form-row">
@@ -316,23 +325,26 @@
               <input type="text" id="company" name="Company" />
             </div>
             <div class="form-group">
-              <label for="package">Package Interest</label>
-              <select id="package" name="Package Interest" required>
+              <label for="package">Package Interest *</label>
+              <select id="package" name="Package Interest" required aria-describedby="package-error">
                 <option value="">Select a package</option>
-                <option>Cloud Health &amp; Security Assessment</option>
-                <option>Cloud Infrastructure &amp; DevOps Setup</option>
-                <option>AI &amp; Business Workflow Automation</option>
-                <option>Cloud Security &amp; Compliance Readiness</option>
-                <option>Managed Cloud Operations</option>
-                <option>Custom Project</option>
+                <option value="cloud-health-security">Cloud Health &amp; Security Assessment</option>
+                <option value="cloud-infrastructure-devops">Cloud Infrastructure &amp; DevOps Setup</option>
+                <option value="ai-workflow-automation">AI &amp; Business Workflow Automation</option>
+                <option value="cloud-security-compliance">Cloud Security &amp; Compliance Readiness</option>
+                <option value="managed-cloud-operations">Managed Cloud Operations</option>
+                <option value="custom-project">Custom Project</option>
               </select>
+                <span class="field-error" id="package-error"></span>
             </div>
           </div>
           <div class="form-group full-width">
-            <label for="message">Project Details</label>
-            <textarea id="message" name="Project Details" rows="6" required></textarea>
+            <label for="commercial-message">Project Details *</label>
+            <textarea id="commercial-message" name="Project Details" rows="6" required aria-describedby="commercial-message-error"></textarea>
+            <span class="field-error" id="commercial-message-error"></span>
           </div>
           <button type="submit" class="btn-primary btn-large">Send Request</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -448,6 +460,9 @@
       <div class="section-label">Government Contracting</div>
     <h2>Built for the Federal<br />Marketplace and Commercial Clients</h2>
       <p class="section-sub">Vectra Core Systems LLC is now active in SAM.gov (activation notice received June 26, 2026), with UEI XUXWMY61KXR6 and CAGE Code 21P32. Vectra is a Service-Disabled Veteran-Owned Small Business (SDVOSB), SBA VetCert certified (approved 07/20/2026), and actively seeks teaming arrangements, joint ventures, and subcontracting opportunities with established prime contractors.</p>
+            <a class="btn-outline govcon-more" href="/government.html">View Government Contracting Profile</a>
+            <details class="section-details">
+              <summary>Show federal identifiers, vehicles, and partner information</summary>
       
       <div style="background:#f8fafc; border-left:4px solid #00b4d8; padding:1.5rem; margin-bottom:2rem; border-radius:4px;">
         <h3 style="margin-top:0; font-size:1.1rem; color:#0a1628; margin-bottom:0.5rem;">Why Partner With Vectra?</h3>
@@ -533,6 +548,7 @@
           <a href="mailto:contracts@vectracoresystems.com?subject=Teaming%20Inquiry" class="btn-outline">Inquire About Teaming: contracts@vectracoresystems.com</a>
         </div>
       </div>
+      </details>
     </div>
   </section>
 
@@ -659,14 +675,14 @@
             <div class="contact-icon">📧</div>
             <div>
               <div class="contact-label">Government Contracting POC Email</div>
-              <div class="contact-val">contracts@vectracoresystems.com</div>
+              <div class="contact-val"><a href="mailto:contracts@vectracoresystems.com">contracts@vectracoresystems.com</a></div>
             </div>
           </div>
           <div class="contact-item">
             <div class="contact-icon">📞</div>
             <div>
               <div class="contact-label">Government Contracting POC Phone</div>
-              <div class="contact-val">(254) 216-0899</div>
+              <div class="contact-val"><a href="tel:+12542160899">(254) 216-0899</a></div>
             </div>
           </div>
           <div class="contact-item">
@@ -689,28 +705,31 @@
             <div style="font-size:.72rem; letter-spacing:2px; color:#00b4d8; font-weight:700; text-transform:uppercase; margin-bottom:.6rem;">Government Contracting POC</div>
             <div style="font-weight:700; color:#fff; font-size:1rem;">Manse Soura</div>
             <div style="color:#94a3b8; font-size:.88rem; margin-bottom:.5rem;">Founder &amp; CEO — Vectra Core Systems LLC</div>
-            <div style="color:#cbd5e1; font-size:.88rem;">📞 (254) 216-0899</div>
-            <div style="color:#cbd5e1; font-size:.88rem;">📧 contracts@vectracoresystems.com</div>
+            <div style="color:#cbd5e1; font-size:.88rem;"><a href="tel:+12542160899">(254) 216-0899</a></div>
+            <div style="color:#cbd5e1; font-size:.88rem;"><a href="mailto:contracts@vectracoresystems.com">contracts@vectracoresystems.com</a></div>
             <div style="margin-top:.8rem; display:flex; gap:.6rem; flex-wrap:wrap;">
               <a href="/NDA.html" style="font-size:.78rem; background:#00b4d8; color:#0a1628; padding:4px 10px; border-radius:3px; font-weight:700; text-decoration:none;">NDA Template</a>
               <a href="/teaming-agreement.html" style="font-size:.78rem; background:#00b4d8; color:#0a1628; padding:4px 10px; border-radius:3px; font-weight:700; text-decoration:none;">Teaming Agreement</a>
             </div>
           </div>
         </div>
-        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xredkwdy" method="POST" novalidate>
+        <form class="contact-form js-contact-form" id="governmentContactForm" action="https://formspree.io/f/xredkwdy" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label for="firstName">First Name *</label>
-              <input type="text" id="firstName" name="firstName" placeholder="Your first name" required />
+              <input type="text" id="firstName" name="firstName" placeholder="Your first name" required aria-describedby="firstName-error" />
+              <span class="field-error" id="firstName-error"></span>
             </div>
             <div class="form-group">
               <label for="lastName">Last Name *</label>
-              <input type="text" id="lastName" name="lastName" placeholder="Your last name" required />
+              <input type="text" id="lastName" name="lastName" placeholder="Your last name" required aria-describedby="lastName-error" />
+              <span class="field-error" id="lastName-error"></span>
             </div>
           </div>
           <div class="form-group full-width">
-            <label for="email">Email Address *</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            <label for="government-email">Email Address *</label>
+            <input type="email" id="government-email" name="email" placeholder="your@email.com" required aria-describedby="government-email-error" />
+            <span class="field-error" id="government-email-error"></span>
           </div>
           <div class="form-group full-width">
             <label for="org">Organization / Agency</label>
@@ -718,7 +737,7 @@
           </div>
           <div class="form-group full-width">
             <label for="subject">Subject *</label>
-            <select id="subject" name="subject" required>
+            <select id="subject" name="subject" required aria-describedby="subject-error">
               <option value="">Select a topic</option>
               <option>Government Contract / Set-Aside Opportunity</option>
               <option>Teaming / Subcontracting</option>
@@ -726,12 +745,15 @@
               <option>Supply Chain &amp; Logistics</option>
               <option>General Inquiry</option>
             </select>
+            <span class="field-error" id="subject-error"></span>
           </div>
           <div class="form-group full-width">
-            <label for="message">Message *</label>
-            <textarea id="message" name="message" rows="4" placeholder="Tell us about your project or opportunity..." required></textarea>
+            <label for="government-message">Message *</label>
+            <textarea id="government-message" name="message" rows="4" placeholder="Tell us about your project or opportunity..." required aria-describedby="government-message-error"></textarea>
+            <span class="field-error" id="government-message-error"></span>
           </div>
           <button type="submit" class="btn-primary btn-large">Send Message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
         <div class="form-success" id="formSuccess" style="display:none;">
           <div class="success-icon">✓</div>
@@ -741,6 +763,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -773,6 +797,7 @@
             <a href="#contact">Contact</a>
             <a href="/Vectra_Core_Systems_Capability_Statement.pdf" target="_blank" rel="noopener">Download Official Capability Statement (PDF)</a>
             <a href="/teaming-one-pager.html" target="_blank" rel="noopener">Teaming One-Pager</a>
+            <a href="/privacy.html">Privacy Notice</a>
             <a href="/operating-agreement.html">Operating Agreement</a>
             <a href="/NDA.html">NDA Template</a>
             <a href="/teaming-agreement.html">Teaming Agreement</a>

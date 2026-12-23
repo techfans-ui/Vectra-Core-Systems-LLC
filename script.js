@@ -10,49 +10,90 @@ window.addEventListener('scroll', () => {
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.querySelector('.nav-links');
 
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
+if (hamburger && navLinks) {
+  const closeMenu = () => {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open navigation');
+  };
 
-// Close mobile nav on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
-});
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', String(!isOpen));
+    hamburger.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    navLinks.classList.toggle('open', !isOpen);
+  });
 
-// Contact form submission
-const contactForm = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      hamburger.focus();
+    }
+  });
 
-    const btn = contactForm.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1100) closeMenu();
+  });
+}
+
+const packageSelect = document.getElementById('package');
+const requestedPackage = new URLSearchParams(window.location.search).get('package');
+if (packageSelect && requestedPackage && [...packageSelect.options].some(option => option.value === requestedPackage)) {
+  packageSelect.value = requestedPackage;
+}
+
+document.querySelectorAll('.js-contact-form').forEach(form => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.form-status');
+
+  form.querySelectorAll('input[required], select[required], textarea[required]').forEach(field => {
+    const error = document.getElementById(`${field.id}-error`);
+    const updateValidityMessage = () => {
+      if (!error) return;
+      if (field.validity.valid) {
+        field.removeAttribute('aria-invalid');
+        error.textContent = '';
+      } else {
+        field.setAttribute('aria-invalid', 'true');
+        error.textContent = field.validationMessage;
+      }
+    };
+    field.addEventListener('invalid', updateValidityMessage);
+    field.addEventListener('input', updateValidityMessage);
+    field.addEventListener('change', updateValidityMessage);
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    status.textContent = 'Sending your request...';
 
     try {
-      const res = await fetch(contactForm.action, {
+      const response = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(contactForm),
+        body: new FormData(form),
         headers: { Accept: 'application/json' }
       });
 
-      if (res.ok) {
-        contactForm.style.display = 'none';
-        formSuccess.style.display = 'block';
+      if (response.ok) {
+        form.reset();
+        status.textContent = 'Thank you. Your request was sent successfully.';
       } else {
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
-        alert('There was an error. Please try again or email us directly.');
+        status.textContent = 'We could not send your request. Please try again or email contracts@vectracoresystems.com.';
       }
     } catch {
-      btn.disabled = false;
-      btn.textContent = 'Send Message';
-      alert('There was an error. Please check your connection and try again.');
+      status.textContent = 'Connection error. Please try again or email contracts@vectracoresystems.com.';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = form.id === 'commercialContactForm' ? 'Send Request' : 'Send Message';
     }
   });
-}
+});
 
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {

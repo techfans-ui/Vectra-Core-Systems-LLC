@@ -1,4 +1,3 @@
-<a class="btn-primary govcon-more" href="/government.html">View Government Contracting Profile</a>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -324,9 +323,11 @@
               <label for="company">Company</label>
               <input type="text" id="company" name="Company" />
             </div>
-            <div class="form-group">
-              <label for="package">Package Interest *</label>
-              <select id="package" name="Package Interest" required aria-describedby="package-error">
+          </div>
+          <div class="form-row">
+            <div class="form-group full-width">
+               <label for="package">Package Interest *</label>
+               <select id="package" name="Package Interest" required aria-describedby="package-error">
                 <option value="">Select a package</option>
                 <option value="cloud-health-security">Cloud Health &amp; Security Assessment</option>
                 <option value="cloud-infrastructure-devops">Cloud Infrastructure &amp; DevOps Setup</option>
@@ -335,7 +336,7 @@
                 <option value="managed-cloud-operations">Managed Cloud Operations</option>
                 <option value="custom-project">Custom Project</option>
               </select>
-                <span class="field-error" id="package-error"></span>
+              <span class="field-error" id="package-error"></span>
             </div>
           </div>
           <div class="form-group full-width">

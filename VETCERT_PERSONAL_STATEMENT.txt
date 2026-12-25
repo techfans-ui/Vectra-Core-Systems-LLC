@@ -3,7 +3,6 @@ SBA VetCert Application — SDVOSB/VOSB Certification
 
 Applicant: Manse Soura
 Company: Vectra Core Systems LLC
-EIN: 42-2899344
 UEI: Pending SAM.gov Activation
 Date: 2026-06-05
 
